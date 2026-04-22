@@ -1,0 +1,19 @@
+{
+  "date_posted": "14d",
+  "work_type": ["remote", "hybrid"],
+  "locations_allowed": [],
+  "locations_excluded": [],
+  "role_types": {
+    "include": ["solutions-engineer", "csm", "implementation", "tam", "pm"],
+    "exclude": ["sales", "engineering"]
+  },
+  "keywords": {
+    "required": [],
+    "preferred": ["AI", "contact center", "CX", "analytics", "machine learning"],
+    "excluded": ["relocation", "on-site only", "staff engineer", "software engineer"]
+  },
+  "company_stage": ["series-b", "series-c", "series-d", "public"],
+  "score_threshold": 7,
+  "max_matches_per_digest": 10,
+  "excluded_companies": []
+}

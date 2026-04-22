@@ -1,0 +1,14 @@
+[
+  { "name": "Qualtrics",   "greenhouse": "qualtrics" },
+  { "name": "Gong",        "greenhouse": "gong" },
+  { "name": "Observe.AI",  "greenhouse": "observeai" },
+  { "name": "Talkdesk",    "greenhouse": "talkdesk" },
+  { "name": "Medallia",    "greenhouse": "medallia" },
+  { "name": "Glean",       "greenhouse": "glean" },
+  { "name": "Cresta",      "lever": "cresta" },
+  { "name": "Cognigy",     "lever": "cognigy" },
+  { "name": "CallMiner",   "lever": "callminer" },
+  { "name": "Intercom",    "greenhouse": "intercom" },
+  { "name": "Zendesk",     "greenhouse": "zendesk" },
+  { "name": "Five9",       "greenhouse": "five9" }
+]

@@ -1,0 +1,36 @@
+# ── Credentials ───────────────────────────────────────────────────────────────
+.env
+
+# ── Personal data (create your own from the .example files) ──────────────────
+profile.md
+master-resume.md
+career-narrative.md
+target-roles.md
+tracker.csv
+
+# ── Generated / runtime files ─────────────────────────────────────────────────
+seen_jobs.json
+applications/
+research/
+
+# ── Claude Code local config (machine-specific) ───────────────────────────────
+.claude/settings.local.json
+
+# ── Resume PDFs ───────────────────────────────────────────────────────────────
+*.pdf
+
+# ── Design system bundle (large, not project code) ────────────────────────────
+design-system/
+*.zip
+
+# ── Python ────────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+*.egg-info/
+
+# ── OS ────────────────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
