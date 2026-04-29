@@ -43,6 +43,54 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 
+    /* ── Resume upload section ── */
+    .resume-section {
+      margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .resume-loaded {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px; background: var(--green-light);
+      border: 1px solid #c8d8b0; border-radius: 10px;
+    }
+    .resume-loaded-info { display: flex; align-items: center; gap: 8px; }
+    .resume-loaded-name { font-size: 13px; font-weight: 500; color: var(--green); }
+    .resume-loaded-sub { font-family: var(--font-mono); font-size: 10px; color: #5a7040; }
+    .btn-replace {
+      font-size: 12px; font-weight: 500; color: var(--fg3); background: none;
+      border: none; cursor: pointer; padding: 2px 4px; text-decoration: underline;
+      text-decoration-color: var(--border); transition: color var(--ease-fast);
+    }
+    .btn-replace:hover { color: var(--fg1); }
+
+    .resume-upload-area {
+      border: 1.5px dashed var(--border); border-radius: 10px;
+      padding: 20px 16px; text-align: center; cursor: pointer;
+      transition: all var(--ease-normal); background: var(--cream);
+    }
+    .resume-upload-area:hover, .resume-upload-area.drag-over {
+      border-color: var(--terra); background: var(--terra-light);
+    }
+    .upload-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--terra-light); border: 1px solid var(--terra-mid);
+      display: flex; align-items: center; justify-content: center; margin: 0 auto 10px;
+    }
+    .resume-upload-area h4 { font-size: 13px; font-weight: 500; color: var(--fg1); margin-bottom: 4px; }
+    .resume-upload-area p { font-family: var(--font-body); font-size: 12px; color: var(--fg3); }
+
+    .uploading-state {
+      padding: 16px; text-align: center; border-radius: 10px;
+      background: var(--terra-light); border: 1px solid var(--terra-mid);
+    }
+    .uploading-spinner {
+      width: 22px; height: 22px; border: 2px solid var(--terra-mid);
+      border-top-color: var(--terra); border-radius: 50%;
+      animation: spin 0.8s linear infinite; margin: 0 auto 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .uploading-state p { font-size: 13px; color: var(--terra-dark); font-weight: 500; }
+    .uploading-state small { font-family: var(--font-mono); font-size: 10px; color: var(--terra); }
+
     /* ── Progress bar ── */
     .progress-bar {
       position: fixed; top: 0; left: 0; height: 2px;
@@ -248,6 +296,53 @@
 
     .file-panel { display: none; }
     .file-panel.active { display: block; }
+    .extraction-panel { display: none; }
+    .extraction-panel.active { display: block; }
+
+    /* ── Scrape fallback ── */
+    .scrape-warning {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 12px 14px; margin-top: 10px;
+      background: var(--terra-light); border: 1px solid var(--terra-mid); border-radius: 10px;
+    }
+    .scrape-warning-icon { flex-shrink: 0; margin-top: 1px; }
+    .scrape-warning p {
+      font-family: var(--font-body); font-size: 13px; color: var(--terra-dark);
+      line-height: 1.55; margin: 0;
+    }
+    .scrape-warning strong { font-family: var(--font-heading); font-weight: 600; }
+
+    /* ── Diff view ── */
+    .diff-view { font-family: var(--font-mono); font-size: 12px; line-height: 1.7; }
+    .diff-line {
+      display: flex; border-left: 2px solid transparent; padding: 0;
+    }
+    .diff-line.diff-add { background: #f0f7ec; border-left-color: var(--green); }
+    .diff-line.diff-remove { background: #fdf2f0; border-left-color: var(--error); }
+    .diff-line.diff-same { color: var(--fg3); }
+    .diff-prefix {
+      flex-shrink: 0; width: 22px; text-align: center; padding: 0 2px;
+      user-select: none; color: var(--fg3);
+    }
+    .diff-line.diff-add .diff-prefix { color: var(--green); font-weight: 600; }
+    .diff-line.diff-remove .diff-prefix { color: var(--error); font-weight: 600; }
+    .diff-text { flex: 1; white-space: pre-wrap; word-break: break-word; padding: 0 6px; }
+    .diff-expand {
+      display: block; width: 100%; padding: 5px 22px;
+      background: var(--blue-light); border: none;
+      border-top: 1px solid #c5dced; border-bottom: 1px solid #c5dced;
+      color: var(--blue); font-family: var(--font-mono); font-size: 11px;
+      cursor: pointer; text-align: left;
+      transition: background var(--ease-fast);
+    }
+    .diff-expand:hover { background: #d4e8f5; }
+    .diff-empty {
+      padding: 40px 24px; text-align: center;
+      font-family: var(--font-body); font-size: 13px; color: var(--fg3);
+    }
+    .diff-stats { display: flex; gap: 10px; font-family: var(--font-mono); font-size: 11px; }
+    .diff-stats .stat-add { color: var(--green); }
+    .diff-stats .stat-remove { color: var(--error); }
 
     /* ── File card ── */
     .file-card {
@@ -317,6 +412,254 @@
       .panel-left { border-right: none; border-bottom: 1px solid var(--border); }
       .file-preview { max-height: 400px; }
     }
+
+    /* ── View nav ── */
+    .view-nav {
+      display: flex; padding: 0 28px;
+      background: var(--white); border-bottom: 1px solid var(--border);
+    }
+    .view-tab {
+      padding: 11px 0; margin-right: 24px;
+      background: none; border: none; border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      font-family: var(--font-heading); font-size: 13px; font-weight: 500;
+      color: var(--fg3); cursor: pointer;
+      transition: color var(--ease-fast), border-color var(--ease-fast);
+    }
+    .view-tab:hover { color: var(--fg1); }
+    .view-tab.active { color: var(--fg1); border-bottom-color: var(--terra); }
+
+    /* ── Agent view ── */
+    .agent-view {
+      display: grid; grid-template-columns: 340px 1fr;
+      min-height: calc(100vh - 93px);
+    }
+    .agent-panel { padding: 28px 24px; overflow-y: auto; }
+    .agent-panel-left { background: var(--white); border-right: 1px solid var(--border); }
+    .agent-panel-right { background: var(--cream); }
+
+    .agent-status-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .agent-status-info { display: flex; flex-direction: column; gap: 4px; }
+    .agent-status-label {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 15px; font-weight: 500; color: var(--fg1);
+    }
+    .status-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--fg3); flex-shrink: 0;
+    }
+    .status-dot.running { background: var(--green); animation: pulse 1.4s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .agent-status-meta {
+      font-family: var(--font-mono); font-size: 11px; color: var(--fg3); padding-left: 16px;
+    }
+    .btn-run {
+      padding: 10px 20px; background: var(--dark); color: var(--cream);
+      border: none; border-radius: 10px;
+      font-family: var(--font-heading); font-size: 13px; font-weight: 600;
+      cursor: pointer; display: flex; align-items: center; gap: 7px;
+      transition: transform var(--ease-normal), box-shadow var(--ease-normal), background var(--ease-fast);
+    }
+    .btn-run:hover { background: var(--warm-black); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-run:active { transform: translateY(0); }
+
+    /* Match cards */
+    .matches-label {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      color: var(--fg3); letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 14px; display: flex; align-items: center; gap: 10px;
+    }
+    .matches-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .match-count {
+      background: var(--terra-light); color: var(--terra-dark);
+      border: 1px solid var(--terra-mid); border-radius: 10px;
+      padding: 1px 7px; font-size: 10px; font-weight: 600; letter-spacing: 0;
+    }
+
+    .match-card {
+      background: var(--white); border: 1px solid var(--border); border-radius: 12px;
+      padding: 18px 20px; margin-bottom: 12px; box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--ease-normal), transform var(--ease-normal);
+    }
+    .match-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+
+    .match-card-header {
+      display: flex; align-items: flex-start; justify-content: space-between;
+      gap: 12px; margin-bottom: 10px;
+    }
+    .match-company {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--terra);
+      margin-bottom: 4px;
+    }
+    .match-title {
+      font-size: 15px; font-weight: 500; color: var(--dark);
+      letter-spacing: -0.01em; line-height: 1.3; margin-bottom: 3px;
+    }
+    .match-location { font-family: var(--font-mono); font-size: 11px; color: var(--fg3); }
+
+    .match-score { text-align: right; flex-shrink: 0; }
+    .match-score-num {
+      font-family: var(--font-mono); font-size: 28px; font-weight: 700; line-height: 1;
+    }
+    .match-score-denom { font-family: var(--font-mono); font-size: 10px; color: var(--fg3); }
+    .score-high { color: #2d7d4a; }
+    .score-mid  { color: #b07218; }
+    .score-low  { color: var(--error); }
+
+    .match-tags { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+    .tag {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 4px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.06em; text-transform: uppercase; border: 1px solid;
+    }
+    .tag-ai    { background: #f0f7ec; color: #2d7d4a; border-color: #b8d9b0; }
+    .tag-remote { background: var(--blue-light); color: #3a6d9e; border-color: #b8d4e8; }
+    .tag-new   { background: var(--terra-light); color: var(--terra-dark); border-color: var(--terra-mid); }
+
+    .match-summary {
+      font-family: var(--font-body); font-size: 13px; color: var(--fg2);
+      line-height: 1.65; border-left: 2px solid var(--border); padding-left: 12px;
+      margin-bottom: 16px;
+    }
+    .match-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-view {
+      padding: 6px 13px; background: transparent; border: 1px solid var(--border);
+      border-radius: 6px; color: var(--fg2);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; transition: all var(--ease-fast);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-view:hover { border-color: var(--fg3); color: var(--fg1); }
+    .btn-generate {
+      padding: 6px 13px; background: var(--terra); border: 1px solid var(--terra);
+      border-radius: 6px; color: white;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+      cursor: pointer; transition: all var(--ease-fast);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-generate:hover { background: var(--terra-dark); border-color: var(--terra-dark); }
+
+    /* Watchlist */
+    .watchlist-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 12px; margin-bottom: 4px;
+      border-radius: 8px; border: 1px solid transparent;
+      transition: background var(--ease-fast), border-color var(--ease-fast);
+      cursor: default;
+    }
+    .watchlist-item:hover { background: var(--cream); border-color: var(--border); }
+    .watchlist-item-left { display: flex; align-items: center; gap: 10px; }
+    .watchlist-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--cream); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .watchlist-name { font-size: 13px; font-weight: 500; color: var(--fg1); }
+    .watchlist-meta { font-family: var(--font-mono); font-size: 10px; color: var(--fg3); margin-top: 1px; }
+    .watchlist-badge {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 600;
+      padding: 2px 5px; border-radius: 3px; letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .badge-gh { background: #f0f4ff; color: #4a6fa5; border: 1px solid #c8d5ed; }
+    .badge-lv { background: #f5f0ff; color: #6a52a0; border: 1px solid #d0c5ed; }
+
+    .btn-add-company {
+      width: 100%; padding: 9px; margin-top: 8px;
+      background: transparent; border: 1.5px dashed var(--border); border-radius: 8px;
+      color: var(--fg3); font-family: var(--font-heading); font-size: 12px; font-weight: 500;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+      transition: all var(--ease-fast);
+    }
+    .btn-add-company:hover { border-color: var(--terra); color: var(--terra); background: var(--terra-light); }
+
+    /* Preferences form */
+    .pref-form { display: flex; flex-direction: column; gap: 0; }
+    .pref-group { margin-bottom: 20px; }
+    .pref-field { margin-bottom: 10px; }
+    .pref-field label {
+      display: block; font-size: 12px; font-weight: 500; color: var(--fg2);
+      margin-bottom: 5px;
+    }
+    .pref-input {
+      width: 100%; padding: 8px 11px;
+      background: var(--cream); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--fg1); font-family: var(--font-body); font-size: 13px;
+      outline: none; transition: border-color var(--ease-normal), box-shadow var(--ease-normal);
+    }
+    .pref-input:focus {
+      border-color: var(--fg3); box-shadow: 0 0 0 3px rgba(217,119,87,0.08);
+    }
+    .pref-input::placeholder { color: var(--fg3); }
+    .pref-input-row { display: flex; gap: 8px; }
+    .pref-input-row .pref-input { flex: 1; }
+    .pref-prefix-wrap { position: relative; }
+    .pref-prefix-wrap .pref-prefix {
+      position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-mono); font-size: 12px; color: var(--fg3); pointer-events: none;
+    }
+    .pref-prefix-wrap .pref-input { padding-left: 22px; }
+    .pref-suffix-wrap { position: relative; }
+    .pref-suffix-wrap .pref-suffix {
+      position: absolute; right: 11px; top: 50%; transform: translateY(-50%);
+      font-family: var(--font-mono); font-size: 11px; color: var(--fg3); pointer-events: none;
+    }
+    .pref-suffix-wrap .pref-input { padding-right: 38px; }
+    .pref-select {
+      width: 100%; padding: 8px 11px;
+      background: var(--cream); border: 1px solid var(--border); border-radius: 8px;
+      color: var(--fg1); font-family: var(--font-heading); font-size: 13px;
+      outline: none; cursor: pointer; appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23b0aea5' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 11px center;
+      transition: border-color var(--ease-normal);
+    }
+    .pref-select:focus { border-color: var(--fg3); }
+    .pref-checkboxes { display: flex; gap: 6px; flex-wrap: wrap; }
+    .pref-checkbox {
+      display: flex; align-items: center; gap: 6px;
+      padding: 6px 10px; border-radius: 7px;
+      border: 1px solid var(--border); background: var(--cream);
+      cursor: pointer; font-size: 12px; font-weight: 500; color: var(--fg2);
+      transition: all var(--ease-fast); user-select: none;
+    }
+    .pref-checkbox input { display: none; }
+    .pref-checkbox-box {
+      width: 14px; height: 14px; border-radius: 3px;
+      border: 1.5px solid var(--border); background: var(--white);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all var(--ease-fast);
+    }
+    .pref-checkbox input:checked ~ .pref-checkbox-box {
+      background: var(--green); border-color: #5a7040;
+    }
+    .pref-checkbox:has(input:checked) { border-color: #b8d8a8; background: var(--green-light); color: var(--fg1); }
+    .btn-save-prefs {
+      width: 100%; padding: 10px; margin-top: 4px;
+      background: var(--dark); color: var(--cream);
+      border: none; border-radius: 8px;
+      font-family: var(--font-heading); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all var(--ease-normal);
+    }
+    .btn-save-prefs:hover { background: var(--warm-black); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+    .prefs-saved {
+      display: none; text-align: center; margin-top: 8px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--green);
+    }
+    .prefs-saved.visible { display: block; }
+
+    .coming-soon-banner {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; margin-bottom: 20px;
+      background: var(--blue-light); border: 1px solid #b8d4e8; border-radius: 10px;
+      font-family: var(--font-mono); font-size: 11px; color: #3a6d9e;
+    }
   </style>
 </head>
 <body>
@@ -337,10 +680,60 @@
   <div class="header-status" id="headerStatus">ready</div>
 </header>
 
-<div class="workspace">
+<nav class="view-nav">
+  <button class="view-tab active" onclick="switchView('app', this)">Applications</button>
+  <button class="view-tab" onclick="switchView('agent', this)">Job Agent</button>
+</nav>
+
+<div class="workspace" id="viewApp">
 
   <!-- ── Input Panel ── -->
   <div class="panel panel-left">
+
+    <!-- Resume section -->
+    <div class="resume-section">
+      <div class="panel-label">Your resume</div>
+      <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFileSelect(this)">
+
+      <!-- No resume state -->
+      <div id="uploadArea" class="resume-upload-area"
+        onclick="document.getElementById('fileInput').click()"
+        ondragover="event.preventDefault(); this.classList.add('drag-over')"
+        ondragleave="this.classList.remove('drag-over')"
+        ondrop="event.preventDefault(); this.classList.remove('drag-over'); handleFileDrop(event)">
+        <div class="upload-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+            <path d="M9 3v9M5.5 7L9 3l3.5 4" stroke="#d97757" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M3 14h12" stroke="#d97757" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h4>Upload your resume</h4>
+        <p>PDF or DOCX · Claude will extract and polish it</p>
+      </div>
+
+      <!-- Uploading state -->
+      <div id="uploadingState" style="display:none" class="uploading-state">
+        <div class="uploading-spinner"></div>
+        <p>Extracting and polishing your resume…</p>
+        <small>This takes 20–40 seconds</small>
+      </div>
+
+      <!-- Loaded state -->
+      <div id="resumeLoaded" style="display:none" class="resume-loaded">
+        <div class="resume-loaded-info">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <circle cx="8" cy="8" r="6.5" stroke="#788c5d" stroke-width="1.2"/>
+            <path d="M5 8l2 2 4-4" stroke="#788c5d" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="resume-loaded-name" id="resumeLoadedName">Resume loaded</div>
+            <div class="resume-loaded-sub">master-resume.md · ready</div>
+          </div>
+        </div>
+        <button class="btn-replace" onclick="document.getElementById('fileInput').click()">Replace</button>
+      </div>
+    </div>
+
     <div class="panel-label">Job details</div>
 
     <div class="form-group">
@@ -364,6 +757,24 @@
         <input type="url" id="jobUrl" placeholder="https://...">
       </div>
       <div class="hint">LinkedIn blocks scrapers — use Paste JD as fallback.</div>
+
+      <!-- Shown only when URL scraping fails -->
+      <div id="urlFallback" style="display:none">
+        <div class="scrape-warning">
+          <div class="scrape-warning-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 2L14.5 13.5H1.5L8 2Z" stroke="#c45e3a" stroke-width="1.3" stroke-linejoin="round"/>
+              <path d="M8 6.5v3" stroke="#c45e3a" stroke-width="1.4" stroke-linecap="round"/>
+              <circle cx="8" cy="11.5" r="0.7" fill="#c45e3a"/>
+            </svg>
+          </div>
+          <p><strong>Couldn't load this posting</strong> — the site may require login or block automated access. Paste the job description below and try again.</p>
+        </div>
+        <div class="form-group" style="margin-top: 12px; margin-bottom: 0;">
+          <label>Job description</label>
+          <textarea id="jdFallback" placeholder="Paste the full job description here..."></textarea>
+        </div>
+      </div>
     </div>
 
     <div class="mode-section" id="modePaste">
@@ -388,6 +799,46 @@
 
   <!-- ── Output Panel ── -->
   <div class="panel panel-right">
+
+    <!-- Extraction result (shown after resume upload) -->
+    <div id="extractionResult" style="display:none">
+      <div class="results-header">
+        <div class="results-id">
+          <div class="company-name">Master Resume</div>
+          <div class="role-name">Extracted &amp; polished by Claude</div>
+        </div>
+        <a class="btn-zip" href="/api/download-master">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+            <path d="M7 2v7M4 6.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 11h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Download
+        </a>
+      </div>
+
+      <div class="file-tabs">
+        <button class="extraction-tab file-tab active" onclick="switchExtractionTab('master', this)">master-resume.md</button>
+        <button class="extraction-tab file-tab" onclick="switchExtractionTab('extraction-notes', this)">extraction-notes.md</button>
+      </div>
+
+      <div class="extraction-panel active" id="epanel-master">
+        <div class="file-card">
+          <div class="file-toolbar">
+            <div class="file-meta"><span class="badge">md</span><span>Your polished master resume</span></div>
+          </div>
+          <div class="file-preview" id="prev-master"></div>
+        </div>
+      </div>
+
+      <div class="extraction-panel" id="epanel-extraction-notes">
+        <div class="file-card">
+          <div class="file-toolbar">
+            <div class="file-meta"><span class="badge">md</span><span>What Claude changed and flagged</span></div>
+          </div>
+          <div class="file-preview" id="prev-extraction-notes"></div>
+        </div>
+      </div>
+    </div>
 
     <div class="empty-state" id="emptyState">
       <div class="empty-icon">
@@ -416,9 +867,10 @@
       </div>
 
       <div class="file-tabs">
-        <button class="file-tab active" onclick="switchTab('resume', this)">resume.md</button>
-        <button class="file-tab" onclick="switchTab('cover_letter', this)">cover-letter.md</button>
-        <button class="file-tab" onclick="switchTab('tailoring_notes', this)">tailoring-notes.md</button>
+        <button class="result-tab file-tab active" onclick="switchTab('resume', this)">resume.md</button>
+        <button class="result-tab file-tab" onclick="switchTab('cover_letter', this)">cover-letter.md</button>
+        <button class="result-tab file-tab" onclick="switchTab('tailoring_notes', this)">tailoring-notes.md</button>
+        <button class="result-tab file-tab" onclick="switchTab('diff', this)">diff</button>
       </div>
 
       <!-- Resume -->
@@ -471,6 +923,326 @@
           <div class="file-preview" id="prev-tailoring_notes"></div>
         </div>
       </div>
+
+      <!-- Diff -->
+      <div class="file-panel" id="panel-diff">
+        <div class="file-card">
+          <div class="file-toolbar">
+            <div class="file-meta">
+              <span class="badge">diff</span>
+              <span>master-resume.md → resume.md</span>
+            </div>
+            <div class="diff-stats" id="diffStats"></div>
+          </div>
+          <div class="file-preview" id="prev-diff" style="padding: 0; font-family: var(--font-mono);"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── Agent View (placeholder) ── -->
+<div id="viewAgent" class="agent-view" style="display:none">
+
+  <!-- Left: controls -->
+  <div class="agent-panel agent-panel-left">
+
+    <div class="panel-label">Watchlist</div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">Qualtrics</div>
+          <div class="watchlist-meta">34 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-gh">GH</span>
+    </div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">Anthropic</div>
+          <div class="watchlist-meta">12 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-lv">LV</span>
+    </div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">Intercom</div>
+          <div class="watchlist-meta">28 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-gh">GH</span>
+    </div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">Salesforce</div>
+          <div class="watchlist-meta">187 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-gh">GH</span>
+    </div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">NICE</div>
+          <div class="watchlist-meta">45 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-lv">LV</span>
+    </div>
+
+    <div class="watchlist-item">
+      <div class="watchlist-item-left">
+        <div class="watchlist-icon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#b0aea5" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="#b0aea5" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="watchlist-name">Genesys</div>
+          <div class="watchlist-meta">19 open roles</div>
+        </div>
+      </div>
+      <span class="watchlist-badge badge-lv">LV</span>
+    </div>
+
+    <button class="btn-add-company">
+      <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 2v8M2 6h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      Add company
+    </button>
+
+    <div class="panel-label" style="margin-top: 28px;">Preferences</div>
+
+    <form class="pref-form" onsubmit="return false">
+
+      <!-- Compensation -->
+      <div class="pref-group">
+        <div class="panel-label" style="font-size:9px; margin-bottom:10px;">Compensation</div>
+        <div class="pref-field">
+          <label>Minimum base salary</label>
+          <div class="pref-input-row">
+            <div class="pref-prefix-wrap" style="flex:1">
+              <span class="pref-prefix">$</span>
+              <input class="pref-input" type="number" id="prefMinBase" placeholder="120000" min="0" step="5000">
+            </div>
+            <div class="pref-suffix-wrap" style="flex:0 0 auto">
+              <span class="pref-suffix" style="right:8px; font-size:10px; color:var(--fg3)">/yr</span>
+              <input class="pref-input" style="width:56px; padding-right:28px; text-align:center" type="text" value="USD" readonly tabindex="-1">
+            </div>
+          </div>
+        </div>
+        <div class="pref-field">
+          <label>Notes <span style="color:var(--fg3); font-weight:400">(optional — e.g. total comp target)</span></label>
+          <input class="pref-input" type="text" id="prefCompNotes" placeholder="e.g. Total comp target $180k+">
+        </div>
+      </div>
+
+      <!-- Location & Work type -->
+      <div class="pref-group">
+        <div class="panel-label" style="font-size:9px; margin-bottom:10px;">Location</div>
+        <div class="pref-field">
+          <label>Work type</label>
+          <div class="pref-checkboxes">
+            <label class="pref-checkbox">
+              <input type="checkbox" id="wt-remote">
+              <span class="pref-checkbox-box"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Remote
+            </label>
+            <label class="pref-checkbox">
+              <input type="checkbox" id="wt-hybrid">
+              <span class="pref-checkbox-box"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              Hybrid
+            </label>
+            <label class="pref-checkbox">
+              <input type="checkbox" id="wt-onsite">
+              <span class="pref-checkbox-box"><svg width="8" height="8" viewBox="0 0 8 8" fill="none"><path d="M1 4l2 2 4-4" stroke="white" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              On-site
+            </label>
+          </div>
+        </div>
+        <div class="pref-field">
+          <label>Preferred locations <span style="color:var(--fg3); font-weight:400">(comma-separated)</span></label>
+          <input class="pref-input" type="text" id="prefLocAllowed" placeholder="e.g. Remote, Boston, NYC">
+        </div>
+        <div class="pref-field">
+          <label>Excluded locations</label>
+          <input class="pref-input" type="text" id="prefLocExcluded" placeholder="e.g. Requires relocation">
+        </div>
+      </div>
+
+      <!-- Scoring -->
+      <div class="pref-group">
+        <div class="panel-label" style="font-size:9px; margin-bottom:10px;">Scoring</div>
+        <div class="pref-input-row" style="gap:8px; margin-bottom:10px;">
+          <div style="flex:1">
+            <label style="display:block; font-size:12px; font-weight:500; color:var(--fg2); margin-bottom:5px;">Min score</label>
+            <div class="pref-suffix-wrap">
+              <span class="pref-suffix">/ 10</span>
+              <input class="pref-input" type="number" id="prefThreshold" min="1" max="10" style="padding-right:36px">
+            </div>
+          </div>
+          <div style="flex:1">
+            <label style="display:block; font-size:12px; font-weight:500; color:var(--fg2); margin-bottom:5px;">Max per digest</label>
+            <input class="pref-input" type="number" id="prefMaxMatches" min="1" max="50">
+          </div>
+        </div>
+        <div class="pref-field">
+          <label>Date posted</label>
+          <select class="pref-select" id="prefDatePosted">
+            <option value="3d">Last 3 days</option>
+            <option value="7d">Last 7 days</option>
+            <option value="14d">Last 14 days</option>
+            <option value="30d">Last 30 days</option>
+            <option value="all">All time</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Keywords -->
+      <div class="pref-group">
+        <div class="panel-label" style="font-size:9px; margin-bottom:10px;">Keywords</div>
+        <div class="pref-field">
+          <label>Boost score if present</label>
+          <input class="pref-input" type="text" id="prefKeyPref" placeholder="e.g. AI, CX, contact center">
+        </div>
+        <div class="pref-field">
+          <label>Filter out if in title</label>
+          <input class="pref-input" type="text" id="prefKeyExcl" placeholder="e.g. relocation, staff engineer">
+        </div>
+      </div>
+
+      <button class="btn-save-prefs" onclick="savePreferences()">Save preferences</button>
+      <div class="prefs-saved" id="prefsSaved">Saved to preferences.json</div>
+
+    </form>
+
+  </div>
+
+  <!-- Right: matches feed -->
+  <div class="agent-panel agent-panel-right">
+
+    <div class="coming-soon-banner">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="#3a6d9e" stroke-width="1.2"/><path d="M7 4.5v3" stroke="#3a6d9e" stroke-width="1.3" stroke-linecap="round"/><circle cx="7" cy="10" r="0.7" fill="#3a6d9e"/></svg>
+      Showing a preview of how this will look — agent functionality not wired up yet.
+    </div>
+
+    <div class="agent-status-row">
+      <div class="agent-status-info">
+        <div class="agent-status-label">
+          <div class="status-dot"></div>
+          Agent is idle
+        </div>
+        <div class="agent-status-meta">Last run: never &nbsp;·&nbsp; 6 companies monitored &nbsp;·&nbsp; Greenhouse + Lever</div>
+      </div>
+      <button class="btn-run">
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M4 2.5l6 4-6 4V2.5Z" fill="currentColor"/></svg>
+        Run agent
+      </button>
+    </div>
+
+    <div class="matches-label">
+      Recent matches
+      <span class="match-count">3 this run</span>
+    </div>
+
+    <!-- Card 1 -->
+    <div class="match-card">
+      <div class="match-card-header">
+        <div>
+          <div class="match-company">Qualtrics</div>
+          <div class="match-title">Sr. Solutions Engineer, CX Analytics</div>
+          <div class="match-location">Remote · Salt Lake City, UT</div>
+        </div>
+        <div class="match-score">
+          <div class="match-score-num score-high">9</div>
+          <div class="match-score-denom">/10</div>
+        </div>
+      </div>
+      <div class="match-tags">
+        <span class="tag tag-ai">AI</span>
+        <span class="tag tag-remote">Remote</span>
+        <span class="tag tag-new">New</span>
+      </div>
+      <div class="match-summary">
+        Near-perfect match. Qualtrics certification and enterprise contact center analytics experience directly map to this SE role — the role's AI and automation focus is exactly your current domain.
+      </div>
+      <div class="match-actions">
+        <a class="btn-view" href="#">View posting ↗</a>
+        <a class="btn-generate" href="#">Generate assets →</a>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="match-card">
+      <div class="match-card-header">
+        <div>
+          <div class="match-company">Anthropic</div>
+          <div class="match-title">Technical Account Manager</div>
+          <div class="match-location">Remote · San Francisco, CA</div>
+        </div>
+        <div class="match-score">
+          <div class="match-score-num score-mid">8</div>
+          <div class="match-score-denom">/10</div>
+        </div>
+      </div>
+      <div class="match-tags">
+        <span class="tag tag-ai">AI</span>
+        <span class="tag tag-remote">Remote</span>
+      </div>
+      <div class="match-summary">
+        Strong fit on AI-native environment and enterprise client-facing scope. Cross-functional program leadership and LLM fluency are real differentiators — expect a steeper technical bar during interviews than your current role.
+      </div>
+      <div class="match-actions">
+        <a class="btn-view" href="#">View posting ↗</a>
+        <a class="btn-generate" href="#">Generate assets →</a>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="match-card">
+      <div class="match-card-header">
+        <div>
+          <div class="match-company">Intercom</div>
+          <div class="match-title">Solutions Engineer, Enterprise</div>
+          <div class="match-location">Remote · Chicago, IL</div>
+        </div>
+        <div class="match-score">
+          <div class="match-score-num score-mid">7</div>
+          <div class="match-score-denom">/10</div>
+        </div>
+      </div>
+      <div class="match-tags">
+        <span class="tag tag-remote">Remote</span>
+      </div>
+      <div class="match-summary">
+        Good overlap on client-facing integrations and SaaS delivery. The CX angle is present but secondary — role centers on product demo cycles and pre-sales motion, which is a slightly different motion than your background.
+      </div>
+      <div class="match-actions">
+        <a class="btn-view" href="#">View posting ↗</a>
+        <a class="btn-generate" href="#">Generate assets →</a>
+      </div>
     </div>
 
   </div>
@@ -480,19 +1252,285 @@
   let mode = 'url';
   let folder = null;
 
+  // ── View switching ────────────────────────────────────────────────────────
+
+  function switchView(view, btn) {
+    document.querySelectorAll('.view-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('viewApp').style.display   = view === 'app'   ? 'grid' : 'none';
+    document.getElementById('viewAgent').style.display = view === 'agent' ? 'grid' : 'none';
+    if (view === 'agent') loadPreferences();
+  }
+
+  // ── Preferences ───────────────────────────────────────────────────────────
+
+  let _prefsRaw = {};
+
+  function parseList(id) {
+    return document.getElementById(id).value
+      .split(',').map(s => s.trim()).filter(Boolean);
+  }
+
+  function populatePreferencesForm(p) {
+    const comp = p.compensation || {};
+    document.getElementById('prefMinBase').value    = comp.min_base_usd || '';
+    document.getElementById('prefCompNotes').value  = comp.notes || '';
+
+    const wt = p.work_type || [];
+    document.getElementById('wt-remote').checked = wt.includes('remote');
+    document.getElementById('wt-hybrid').checked = wt.includes('hybrid');
+    document.getElementById('wt-onsite').checked = wt.includes('on-site');
+
+    document.getElementById('prefLocAllowed').value  = (p.locations_allowed || []).join(', ');
+    document.getElementById('prefLocExcluded').value = (p.locations_excluded || []).join(', ');
+
+    document.getElementById('prefThreshold').value  = p.score_threshold || 7;
+    document.getElementById('prefMaxMatches').value = p.max_matches_per_digest || 10;
+    document.getElementById('prefDatePosted').value = p.date_posted || '14d';
+
+    document.getElementById('prefKeyPref').value = (p.keywords?.preferred || []).join(', ');
+    document.getElementById('prefKeyExcl').value = (p.keywords?.excluded || []).join(', ');
+  }
+
+  async function loadPreferences() {
+    try {
+      const res = await fetch('/api/preferences');
+      if (!res.ok) return;
+      _prefsRaw = await res.json();
+      populatePreferencesForm(_prefsRaw);
+    } catch (_) {}
+  }
+
+  async function savePreferences() {
+    const wt = [];
+    if (document.getElementById('wt-remote').checked) wt.push('remote');
+    if (document.getElementById('wt-hybrid').checked) wt.push('hybrid');
+    if (document.getElementById('wt-onsite').checked) wt.push('on-site');
+
+    const minBase = parseInt(document.getElementById('prefMinBase').value) || null;
+
+    const updated = {
+      ..._prefsRaw,
+      work_type:                wt,
+      locations_allowed:        parseList('prefLocAllowed'),
+      locations_excluded:       parseList('prefLocExcluded'),
+      score_threshold:          parseInt(document.getElementById('prefThreshold').value) || 7,
+      max_matches_per_digest:   parseInt(document.getElementById('prefMaxMatches').value) || 10,
+      date_posted:              document.getElementById('prefDatePosted').value,
+      keywords: {
+        ...(_prefsRaw.keywords || {}),
+        preferred: parseList('prefKeyPref'),
+        excluded:  parseList('prefKeyExcl'),
+      },
+      compensation: {
+        min_base_usd: minBase,
+        notes: document.getElementById('prefCompNotes').value.trim(),
+      },
+    };
+
+    try {
+      const res = await fetch('/api/preferences', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(updated),
+      });
+      if (res.ok) {
+        _prefsRaw = updated;
+        const el = document.getElementById('prefsSaved');
+        el.classList.add('visible');
+        setTimeout(() => el.classList.remove('visible'), 2500);
+      }
+    } catch (_) {}
+  }
+
+  // ── Resume upload ──────────────────────────────────────────────────────────
+
+  async function checkResumeStatus() {
+    try {
+      const res = await fetch('/api/status');
+      const data = await res.json();
+      if (data.has_resume) setResumeLoaded(data.preview || 'Resume');
+    } catch (_) {}
+  }
+
+  function setResumeLoaded(name) {
+    document.getElementById('uploadArea').style.display = 'none';
+    document.getElementById('uploadingState').style.display = 'none';
+    document.getElementById('resumeLoaded').style.display = 'flex';
+    document.getElementById('resumeLoadedName').textContent = name || 'Resume loaded';
+  }
+
+  function handleFileSelect(input) {
+    if (input.files[0]) uploadResume(input.files[0]);
+  }
+
+  function handleFileDrop(e) {
+    const file = e.dataTransfer.files[0];
+    if (file) uploadResume(file);
+  }
+
+  async function uploadResume(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['pdf', 'docx'].includes(ext)) {
+      return showMsg('Only PDF and DOCX files are supported.', 'error');
+    }
+
+    document.getElementById('uploadArea').style.display = 'none';
+    document.getElementById('resumeLoaded').style.display = 'none';
+    document.getElementById('uploadingState').style.display = 'block';
+    document.getElementById('statusMsg').className = 'status-msg';
+
+    const form = new FormData();
+    form.append('file', file);
+
+    try {
+      const res  = await fetch('/api/extract-resume', { method: 'POST', body: form });
+      const data = await res.json();
+      if (!res.ok) {
+        document.getElementById('uploadingState').style.display = 'none';
+        document.getElementById('uploadArea').style.display = 'block';
+        return showMsg(data.detail || 'Extraction failed.', 'error');
+      }
+      const name = file.name.replace(/\.[^.]+$/, '');
+      setResumeLoaded(name);
+      showExtractionResult(data.master_resume, data.notes);
+    } catch (_) {
+      document.getElementById('uploadingState').style.display = 'none';
+      document.getElementById('uploadArea').style.display = 'block';
+      showMsg('Network error — is the server running?', 'error');
+    }
+  }
+
+  function showExtractionResult(masterResume, notes) {
+    document.getElementById('emptyState').style.display = 'none';
+    document.getElementById('results').classList.remove('visible');
+    document.getElementById('extractionResult').style.display = 'block';
+    document.getElementById('extractionResult').classList.add('visible');
+    document.getElementById('prev-master').innerHTML = md(masterResume);
+    document.getElementById('prev-extraction-notes').innerHTML = md(notes);
+    switchExtractionTab('master', document.querySelector('.extraction-tab'));
+  }
+
   function setMode(m) {
     mode = m;
     document.getElementById('modeUrl').classList.toggle('active', m === 'url');
     document.getElementById('modePaste').classList.toggle('active', m === 'paste');
     document.getElementById('btnUrl').classList.toggle('active', m === 'url');
     document.getElementById('btnPaste').classList.toggle('active', m === 'paste');
+    resetScrapeFallback();
+  }
+
+  function switchExtractionTab(id, btn) {
+    document.querySelectorAll('.extraction-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.extraction-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`epanel-${id}`).classList.add('active');
   }
 
   function switchTab(id, btn) {
-    document.querySelectorAll('.file-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.result-tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.file-panel').forEach(p => p.classList.remove('active'));
     btn.classList.add('active');
     document.getElementById(`panel-${id}`).classList.add('active');
+  }
+
+  // ── Diff ──────────────────────────────────────────────────────────────────
+
+  let _diffData = null;
+
+  function computeDiff(oldLines, newLines) {
+    const m = oldLines.length, n = newLines.length;
+    const dp = Array.from({length: m + 1}, () => new Array(n + 1).fill(0));
+    for (let i = 1; i <= m; i++)
+      for (let j = 1; j <= n; j++)
+        dp[i][j] = oldLines[i-1] === newLines[j-1]
+          ? dp[i-1][j-1] + 1
+          : Math.max(dp[i-1][j], dp[i][j-1]);
+
+    const result = [];
+    let i = m, j = n;
+    while (i > 0 || j > 0) {
+      if (i > 0 && j > 0 && oldLines[i-1] === newLines[j-1]) {
+        result.push({ type: 'same', line: oldLines[i-1] }); i--; j--;
+      } else if (j > 0 && (i === 0 || dp[i][j-1] >= dp[i-1][j])) {
+        result.push({ type: 'add', line: newLines[j-1] }); j--;
+      } else {
+        result.push({ type: 'remove', line: oldLines[i-1] }); i--;
+      }
+    }
+    return result.reverse();
+  }
+
+  function buildDiffHTML(diff) {
+    const CONTEXT = 3;
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+    // Determine which same-lines are near a change
+    const near = new Array(diff.length).fill(false);
+    for (let k = 0; k < diff.length; k++) {
+      if (diff[k].type !== 'same') {
+        for (let c = Math.max(0, k - CONTEXT); c <= Math.min(diff.length - 1, k + CONTEXT); c++)
+          near[c] = true;
+      }
+    }
+    // If zero changes, show everything
+    if (!near.some(Boolean)) near.fill(true);
+
+    let html = '<div class="diff-view">';
+    let k = 0;
+    while (k < diff.length) {
+      const e = diff[k];
+      if (e.type !== 'same' || near[k]) {
+        const cls = e.type === 'add' ? 'diff-add' : e.type === 'remove' ? 'diff-remove' : 'diff-same';
+        const pfx = e.type === 'add' ? '+' : e.type === 'remove' ? '−' : ' ';
+        html += `<div class="diff-line ${cls}"><span class="diff-prefix">${pfx}</span><span class="diff-text">${esc(e.line) || ' '}</span></div>`;
+        k++;
+      } else {
+        let j = k;
+        while (j < diff.length && !near[j] && diff[j].type === 'same') j++;
+        const count = j - k;
+        html += `<button class="diff-expand" onclick="expandDiff(this,${k},${j})">↕ ${count} unchanged line${count !== 1 ? 's' : ''}</button>`;
+        k = j;
+      }
+    }
+    html += '</div>';
+    return html;
+  }
+
+  function expandDiff(btn, start, end) {
+    if (!_diffData) return;
+    const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    let html = '';
+    for (let i = start; i < end; i++) {
+      const line = _diffData[i].line;
+      html += `<div class="diff-line diff-same"><span class="diff-prefix"> </span><span class="diff-text">${esc(line) || ' '}</span></div>`;
+    }
+    btn.outerHTML = html;
+  }
+
+  async function renderDiff(tailoredText) {
+    const el = document.getElementById('prev-diff');
+    const statsEl = document.getElementById('diffStats');
+    el.innerHTML = '<div class="diff-empty">Loading diff…</div>';
+    statsEl.innerHTML = '';
+    try {
+      const res = await fetch('/api/master-resume');
+      if (!res.ok) { el.innerHTML = '<div class="diff-empty">Master resume not found.</div>'; return; }
+      const { content } = await res.json();
+      const diff = computeDiff(content.split('\n'), tailoredText.split('\n'));
+      _diffData = diff;
+      const added   = diff.filter(d => d.type === 'add').length;
+      const removed = diff.filter(d => d.type === 'remove').length;
+      if (added === 0 && removed === 0) {
+        el.innerHTML = '<div class="diff-empty">No changes from master resume.</div>';
+        return;
+      }
+      statsEl.innerHTML =
+        `<span class="stat-add">+${added}</span><span class="stat-remove">−${removed}</span>`;
+      el.innerHTML = buildDiffHTML(diff);
+    } catch (_) {
+      el.innerHTML = '<div class="diff-empty">Could not load diff.</div>';
+    }
   }
 
   // Minimal markdown → HTML
@@ -540,23 +1578,47 @@
     document.getElementById('rRole').textContent = ro;
     document.getElementById('emptyState').style.display = 'none';
     document.getElementById('results').classList.add('visible');
+    // Populate diff tab in background (non-blocking)
+    renderDiff(data.resume);
+  }
+
+  function showScrapeFallback() {
+    const el = document.getElementById('urlFallback');
+    el.style.display = 'block';
+    const ta = document.getElementById('jdFallback');
+    ta.focus();
+  }
+
+  function resetScrapeFallback() {
+    document.getElementById('urlFallback').style.display = 'none';
+    document.getElementById('jdFallback').value = '';
   }
 
   async function submit() {
-    const co  = document.getElementById('company').value.trim();
-    const ro  = document.getElementById('role').value.trim();
-    const url = document.getElementById('jobUrl').value.trim();
-    const jd  = document.getElementById('jdText').value.trim();
+    const co       = document.getElementById('company').value.trim();
+    const ro       = document.getElementById('role').value.trim();
+    const url      = document.getElementById('jobUrl').value.trim();
+    const jd       = document.getElementById('jdText').value.trim();
+    const fallback = document.getElementById('jdFallback').value.trim();
+    const fallbackVisible = document.getElementById('urlFallback').style.display !== 'none';
 
     if (!co || !ro) return showMsg('Company and role are required.', 'error');
-    if (mode === 'url'   && !url) return showMsg('Enter a URL or switch to Paste JD.', 'error');
-    if (mode === 'paste' && !jd)  return showMsg('Paste the job description text.', 'error');
+    if (mode === 'url' && !url) return showMsg('Enter a URL or switch to Paste JD.', 'error');
+    if (mode === 'url' && fallbackVisible && !fallback)
+      return showMsg('Paste the job description text above.', 'error');
+    if (mode === 'paste' && !jd) return showMsg('Paste the job description text.', 'error');
 
     document.getElementById('statusMsg').className = 'status-msg';
     setLoading(true);
 
     const body = { company: co, role: ro };
-    if (mode === 'url') body.url = url; else body.jd_text = jd;
+    if (mode === 'url') {
+      body.url = url;
+      // When fallback is active, send pasted JD — url is kept for source logging only
+      if (fallbackVisible && fallback) body.jd_text = fallback;
+    } else {
+      body.jd_text = jd;
+    }
 
     try {
       const res  = await fetch('/api/process', {
@@ -565,7 +1627,19 @@
         body: JSON.stringify(body),
       });
       const data = await res.json();
-      if (!res.ok) return showMsg(data.detail || 'Something went wrong.', 'error');
+      if (!res.ok) {
+        // Scrape failure → show inline fallback paste instead of generic error
+        const isScrapeError = res.status === 422 &&
+          (data.detail || '').toLowerCase().includes('could not scrape');
+        if (isScrapeError && mode === 'url') {
+          showScrapeFallback();
+        } else {
+          showMsg(data.detail || 'Something went wrong.', 'error');
+        }
+        return;
+      }
+      // Success — clear any lingering fallback state
+      resetScrapeFallback();
       renderResults(data, co, ro);
       showMsg(`Saved to applications/${data.folder}/`, 'success');
     } catch (e) {
@@ -586,6 +1660,10 @@
   }
 
   document.getElementById('jobUrl').addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+  document.getElementById('jobUrl').addEventListener('input', () => resetScrapeFallback());
+
+  // Check if master resume already exists on page load
+  checkResumeStatus();
 
   // Pre-fill from URL params (used by email digest "Generate Assets" links)
   (function() {

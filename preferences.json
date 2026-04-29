@@ -15,5 +15,9 @@
   "company_stage": ["series-b", "series-c", "series-d", "public"],
   "score_threshold": 7,
   "max_matches_per_digest": 10,
-  "excluded_companies": []
+  "excluded_companies": [],
+  "compensation": {
+    "min_base_usd": null,
+    "notes": ""
+  }
 }

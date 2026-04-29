@@ -154,12 +154,27 @@ def score_job(job: dict, prefs: dict | None = None) -> dict | None:
         work_types = prefs.get("work_type", [])
         preferred_kw = prefs.get("keywords", {}).get("preferred", [])
         include_roles = prefs.get("role_types", {}).get("include", [])
+        locations_ok = prefs.get("locations_allowed", [])
+        locations_exc = prefs.get("locations_excluded", [])
+        comp = prefs.get("compensation", {})
+
         if work_types:
-            context += f"\nUser preference: work type must be one of {work_types}."
+            context += f"\nPreferred work type: {', '.join(work_types)}."
         if include_roles:
             context += f"\nTarget role categories: {include_roles}."
         if preferred_kw:
             context += f"\nPreferred keywords (boost score if present): {preferred_kw}."
+        if locations_ok:
+            context += f"\nPreferred locations: {', '.join(locations_ok)}."
+        if locations_exc:
+            context += f"\nLocations to avoid (penalize if required): {', '.join(locations_exc)}."
+        if comp.get("min_base_usd"):
+            context += (
+                f"\nMinimum acceptable base salary: ${comp['min_base_usd']:,}/yr. "
+                "Penalize roles that appear to pay below this."
+            )
+        if comp.get("notes"):
+            context += f"\nAdditional compensation context: {comp['notes']}."
 
     prompt = (
         f"Company: {job['company']}\n"
